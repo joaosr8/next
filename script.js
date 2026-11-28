@@ -56,7 +56,7 @@ const PLANO = [
     'Pesquisar 3 cursos ou carreiras que combinam com meu resultado',
     'Começar um curso gratuito (Santander Open Academy ou Fundação Bradesco)',
     'Criar meu perfil no LinkedIn',
-    'Atualizar meu currículo',
+    'Montar meu currículo no Google Docs (veja a aba Currículo)',
     'Pesquisar vagas de Jovem Aprendiz ou estágio',
     'Conversar com alguém que trabalha na área que me interessa'
 ];
@@ -113,6 +113,13 @@ const salvar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } c
 const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch (e) { return padrao; } };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* ====== Logo: se a imagem não carregar, mostra o nome em texto ====== */
+document.querySelectorAll('.logo img').forEach(im => {
+    const falhou = () => $('.logo').classList.add('sem-img');
+    im.addEventListener('error', falhou);
+    if (im.complete && im.naturalWidth === 0) falhou();
+});
+
 /* ====== Navegação (SPA) ====== */
 function navegar() {
     const id = location.hash.substring(1) || 'inicio';
@@ -132,6 +139,10 @@ $('#btn-menu').addEventListener('click', () => {
     const aberto = $('#nav').classList.toggle('aberto');
     $('#btn-menu').setAttribute('aria-expanded', aberto);
 });
+/* fecha o menu do celular ao tocar fora dele ou apertar Esc */
+function fecharMenu() { $('#nav').classList.remove('aberto'); $('#btn-menu').setAttribute('aria-expanded', 'false'); }
+document.addEventListener('click', e => { if (!e.target.closest('#nav, #btn-menu')) fecharMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
 
 /* ====== Modal ====== */
 const modal = $('#modal');
@@ -150,9 +161,6 @@ function fecharModal() {
 $('.close-btn').addEventListener('click', fecharModal);
 modal.addEventListener('click', e => { if (e.target === modal) fecharModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('active')) fecharModal(); });
-
-$('#btn-login').addEventListener('click', () =>
-    abrirModal('Login NEXT+', '<p>🚧 Área em desenvolvimento. A integração com PHP e banco de dados será adicionada em breve.</p>'));
 
 /* ====== Cursos, canais e equipe ====== */
 $('#grid-cursos').innerHTML = CURSOS.map((c, i) =>
@@ -454,10 +462,12 @@ function iniciarNoticias() {
 
 /* ====== Tema claro/escuro (lembra a escolha) ====== */
 const btnTema = $('#btn-tema');
+const ICONE_SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const ICONE_LUA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 function aplicarTema(escuro) {
     if (escuro) document.body.setAttribute('data-theme', 'dark');
     else document.body.removeAttribute('data-theme');
-    btnTema.textContent = escuro ? '☀️' : '🌙';
+    btnTema.innerHTML = escuro ? ICONE_SOL : ICONE_LUA;   /* mostra o ícone do tema para o qual vai trocar */
 }
 aplicarTema(ler('next-tema', window.matchMedia('(prefers-color-scheme: dark)').matches) === true);
 btnTema.addEventListener('click', () => {
@@ -465,5 +475,20 @@ btnTema.addEventListener('click', () => {
     aplicarTema(escuro);
     salvar('next-tema', escuro);
 });
+
+/* ====== Currículo: botões de copiar os modelos de pedido para a IA ====== */
+document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', async () => {
+    const texto = b.closest('.prompt').querySelector('pre').textContent;
+    try { await navigator.clipboard.writeText(texto); }
+    catch (e) {   /* plano B para navegadores sem permissão de área de transferência */
+        const t = document.createElement('textarea');
+        t.value = texto; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        t.remove();
+    }
+    const antes = b.textContent;
+    b.textContent = 'Copiado!';
+    setTimeout(() => { b.textContent = antes; }, 1800);
+}));
 
 navegar();

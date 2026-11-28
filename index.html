@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="NEXT+ reúne cursos gratuitos, teste vocacional, canais e vagas para quem está terminando o ensino médio.">
     <title>NEXT+ | Prepare-se para sua próxima jornada</title>
+    <meta name="theme-color" content="#6F3AE0">
+    <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -13,7 +15,11 @@
 <body>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header>
-        <a href="#inicio" class="logo">NEXT<span>+</span></a>
+        <a href="#inicio" class="logo" aria-label="NEXT+, página inicial">
+            <img class="logo-light" src="logo-light.png" alt="" width="135" height="46">
+            <img class="logo-dark" src="logo-dark.png" alt="" width="135" height="46">
+            <span class="logo-txt" aria-hidden="true">NEXT+</span>
+        </a>
         <button id="btn-menu" class="btn-tema menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
         <nav id="nav" aria-label="Principal">
             <ul>
@@ -22,14 +28,14 @@
                 <li><a href="#cursos">Cursos</a></li>
                 <li><a href="#recomendacoes">Canais</a></li>
                 <li><a href="#noticias">Notícias</a></li>
+                <li><a href="#curriculo">Currículo</a></li>
                 <li><a href="#vagas">Vagas</a></li>
                 <li><a href="#plano">Meu plano</a></li>
                 <li><a href="#sobre">Sobre nós</a></li>
             </ul>
         </nav>
         <div class="acoes">
-            <button id="btn-tema" class="btn-tema" aria-label="Alternar tema claro e escuro">🌙</button>
-            <button id="btn-login" class="btn">Área do Aluno</button>
+            <button id="btn-tema" class="btn-tema" aria-label="Alternar tema claro e escuro"></button>
         </div>
     </header>
 
@@ -55,7 +61,7 @@
             <ol class="passos">
                 <li><h3>Descubra</h3><p>Responda 20 perguntas e veja quais áreas combinam com você.</p></li>
                 <li><h3>Aprenda</h3><p>Comece cursos gratuitos de instituições reconhecidas.</p></li>
-                <li><h3>Conquiste</h3><p>Monte seu perfil e procure sua primeira oportunidade.</p></li>
+                <li><h3>Conquiste</h3><p>Monte seu currículo e seu perfil e procure sua primeira oportunidade.</p></li>
             </ol>
         </section>
 
@@ -121,6 +127,122 @@
             <div id="feed" class="feed"></div>
             <div id="feed-fim" aria-hidden="true"></div>
             <p class="feed-nota">As notícias vêm de veículos externos e são exibidas sem alterações. O NEXT+ não produz nem edita esse conteúdo, e os direitos pertencem a cada veículo.</p>
+        </section>
+
+                <section id="curriculo" class="secao">
+            <h1>Currículo</h1>
+            <p class="lead">Monte um currículo claro, de uma página, usando uma IA como ajudante de escrita e o Google Docs, que é gratuito.</p>
+            <div class="cv">
+                <p class="aviso"><strong>Regra de ouro:</strong> a IA ajuda a escrever, mas as informações são suas e precisam ser verdadeiras. Leia tudo, corte o que você não fez e nunca invente cursos, notas ou experiências. Também não coloque CPF, RG, endereço completo nem senhas em nenhuma IA: cidade e bairro bastam.</p>
+
+                <h2 class="sub">O que você vai precisar</h2>
+                <ul class="pontos">
+                    <li>Uma conta Google (a mesma do Gmail), para usar o Google Docs e o Google Drive.</li>
+                    <li>Uma IA com versão gratuita, como o Gemini, o ChatGPT ou o Claude. Os limites de uso gratuito mudam com o tempo.</li>
+                    <li>Cerca de 40 minutos e as informações da lista do passo 1.</li>
+                </ul>
+                <div class="links">
+                    <a class="btn" href="https://docs.google.com/" target="_blank" rel="noopener noreferrer">Abrir Google Docs</a>
+                    <a class="btn btn-sec" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
+                    <a class="btn btn-sec" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+                    <a class="btn btn-sec" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a>
+                </div>
+
+                <h2 class="sub">Passo a passo</h2>
+                <ol class="cv-passos">
+                    <li>
+                        <h3>Reúna suas informações</h3>
+                        <p>Anote tudo em um rascunho, sem se preocupar com a forma:</p>
+                        <ul class="pontos">
+                            <li>Nome, e-mail, telefone, cidade e o link do LinkedIn, se tiver.</li>
+                            <li>Escola e curso, com o ano de conclusão (ou o ano previsto).</li>
+                            <li>Cursos, certificados e oficinas, mesmo os gratuitos.</li>
+                            <li>Projetos, trabalhos de escola, feiras, voluntariado, monitorias e atividades em grupo.</li>
+                            <li>Habilidades (programas que usa, comunicação, organização) e idiomas.</li>
+                        </ul>
+                        <p>Se ainda não trabalhou, tudo bem: projetos e cursos mostram o que você já sabe fazer.</p>
+                    </li>
+                    <li>
+                        <h3>Peça para a IA organizar o texto</h3>
+                        <p>Copie o modelo abaixo, troque o que está entre colchetes e cole na IA que você escolheu. Cole também o rascunho do passo 1.</p>
+                        <div class="prompt">
+                            <div class="prompt-topo"><strong>Modelo: montar o currículo</strong><button class="btn btn-sec btn-sm" type="button" data-copiar>Copiar</button></div>
+                            <pre>Você é um orientador de carreira. Vou te passar minhas informações e quero um currículo de uma página, em português, para uma vaga de [Jovem Aprendiz / estágio em ...].
+
+Regras:
+- Use só as informações que eu passar. Não invente nada. Se faltar algo, me pergunte.
+- Organize em: Resumo (2 a 3 linhas), Formação, Cursos, Projetos, Atividades, Habilidades e Idiomas.
+- Escreva em tópicos curtos, começando com verbos (criei, organizei, ajudei).
+- Linguagem simples e profissional.
+
+Minhas informações:
+[cole aqui o seu rascunho]</pre>
+                        </div>
+                    </li>
+                    <li>
+                        <h3>Transforme o que você fez em tópicos fortes</h3>
+                        <p>Peça uma ajuda por projeto ou atividade. Quanto mais concreto for o que você conta, melhor o resultado.</p>
+                        <div class="prompt">
+                            <div class="prompt-topo"><strong>Modelo: melhorar uma experiência</strong><button class="btn btn-sec btn-sm" type="button" data-copiar>Copiar</button></div>
+                            <pre>Reescreva a experiência abaixo em até 3 tópicos de currículo, começando cada um com um verbo no passado. Não invente números nem resultados que eu não tenha dito.
+
+O que eu fiz: [descreva o projeto ou a atividade]
+O que eu usei ou aprendi: [programas, linguagens, trabalho em equipe...]
+Qual foi o resultado: [o que ficou pronto ou melhorou]</pre>
+                        </div>
+                    </li>
+                    <li>
+                        <h3>Monte o documento no Google Docs</h3>
+                        <p>Entre em <strong>docs.google.com</strong> e comece com um documento em branco ou com um modelo de currículo da galeria de modelos. Depois:</p>
+                        <ul class="pontos">
+                            <li>Cole o texto que a IA organizou e confira cada informação.</li>
+                            <li>Use uma fonte simples (Arial, Calibri ou Roboto) em tamanho 10 a 12, e títulos em negrito.</li>
+                            <li>Deixe tudo em uma página, com margens confortáveis e tópicos curtos.</li>
+                            <li>Use um e-mail com seu nome (por exemplo, nome.sobrenome@gmail.com).</li>
+                            <li>Foto não é obrigatória. Se usar, escolha uma simples, de rosto, com fundo neutro.</li>
+                        </ul>
+                        <p>O Google Docs salva sozinho no seu Google Drive, então você não perde o trabalho.</p>
+                    </li>
+                    <li>
+                        <h3>Revise com calma</h3>
+                        <p>No Google Docs, use o corretor em <strong>Ferramentas &gt; Ortografia e gramática</strong>. Depois peça uma segunda opinião da IA e de uma pessoa de confiança.</p>
+                        <div class="prompt">
+                            <div class="prompt-topo"><strong>Modelo: revisar</strong><button class="btn btn-sec btn-sm" type="button" data-copiar>Copiar</button></div>
+                            <pre>Revise o currículo abaixo. Aponte erros de português, frases confusas, tópicos repetidos e qualquer coisa que pareça exagerada. Não reescreva tudo: liste os problemas e sugira a correção de cada um.
+
+[cole o currículo aqui]</pre>
+                        </div>
+                    </li>
+                    <li>
+                        <h3>Salve em PDF e dê um bom nome ao arquivo</h3>
+                        <p>No Google Docs, vá em <strong>Arquivo &gt; Fazer download &gt; Documento PDF (.pdf)</strong>. Nomeie como <em>Curriculo-Nome-Sobrenome.pdf</em>. O PDF mantém a formatação em qualquer celular ou computador.</p>
+                        <p>Guarde o documento original no Drive: para cada vaga, faça uma cópia e ajuste o resumo e os tópicos ao que a empresa pede.</p>
+                    </li>
+                </ol>
+
+                <h2 class="sub">Antes de enviar</h2>
+                <div class="cv-dois">
+                    <div class="painel">
+                        <h3>Faça</h3>
+                        <ul>
+                            <li>Mantenha em uma página.</li>
+                            <li>Coloque o que é mais relevante para a vaga primeiro.</li>
+                            <li>Confira telefone e e-mail duas vezes.</li>
+                            <li>Peça para alguém ler antes de enviar.</li>
+                        </ul>
+                    </div>
+                    <div class="painel">
+                        <h3>Evite</h3>
+                        <ul>
+                            <li>Inventar ou exagerar habilidades.</li>
+                            <li>Enviar um texto de IA sem revisar.</li>
+                            <li>Colocar documentos pessoais ou endereço completo.</li>
+                            <li>Usar gírias, emojis ou muitas cores.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="links"><a class="btn" href="#vagas">Procurar vagas</a><a class="btn btn-sec" href="#plano">Voltar ao meu plano</a></p>
+            </div>
         </section>
 
         <section id="vagas" class="secao">

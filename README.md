@@ -2,7 +2,7 @@
 
 > **Prepare-se para sua próxima jornada.**
 
-O **NEXT+** é uma plataforma web de orientação para quem está terminando o ensino médio. Ela reúne em um só lugar o que a pessoa precisa para decidir o que vem depois: **teste vocacional**, **cursos gratuitos**, **canais para aprender**, **notícias** de tecnologia, jogos, economia e saúde, **caminhos para a primeira vaga** e um **plano pessoal** com checklist.
+O **NEXT+** é uma plataforma web de orientação para quem está terminando o ensino médio. Ela reúne em um só lugar o que a pessoa precisa para decidir o que vem depois: **teste vocacional**, **cursos gratuitos**, **canais para aprender**, **notícias** de tecnologia, jogos, economia e saúde, um **guia para montar o currículo** com IA e Google Docs, **caminhos para a primeira vaga** e um **plano pessoal** com checklist.
 
 Projeto desenvolvido para a **INFOTEC 2026** pela turma do **3º Informática, Sala 01**, da **E.E.T.I. Professor Fontes** (Belo Horizonte, MG).
 
@@ -14,6 +14,7 @@ Projeto desenvolvido para a **INFOTEC 2026** pela turma do **3º Informática, S
 - [Público-alvo](#público-alvo)
 - [Funcionalidades](#funcionalidades)
 - [Notícias](#notícias)
+- [Currículo](#currículo)
 - [Teste vocacional](#teste-vocacional)
 - [Tecnologias](#tecnologias)
 - [Estrutura do projeto](#estrutura-do-projeto)
@@ -37,7 +38,7 @@ Estudantes do ensino médio, principalmente os que estão no último ano e ainda
 
 ## Funcionalidades
 
-O site é uma página única (SPA) com oito seções, acessadas pelo menu:
+O site é uma página única (SPA) com nove seções, acessadas pelo menu:
 
 | Seção | O que oferece |
 |---|---|
@@ -46,11 +47,12 @@ O site é uma página única (SPA) com oito seções, acessadas pelo menu:
 | **Cursos** | Temas de estudo (abrem em janela modal) e plataformas de cursos gratuitos. |
 | **Canais** | Curadoria de canais do YouTube, cada um com o vídeo de trailer reproduzido no próprio site. |
 | **Notícias** | Feed de matérias recentes de tecnologia, jogos, economia e saúde, que levam ao site oficial de cada veículo. |
+| **Currículo** | Guia passo a passo para montar um currículo com ajuda de IA e do Google Docs, com modelos de pedido prontos para copiar. |
 | **Vagas** | Caminhos para buscar a primeira oportunidade (LinkedIn, Google Vagas e InfoJobs). |
 | **Meu plano** | Checklist com barra de progresso, salvo no navegador. |
 | **Sobre nós** | A equipe, com perfil de cada integrante, e a história de como surgiu a ideia. |
 
-Há ainda o **tema claro/escuro** (a escolha fica salva) e um botão **Área do Aluno**, que por enquanto abre um aviso de que a área está em desenvolvimento.
+Há ainda o **tema claro/escuro** (a escolha fica salva), com a logo do NEXT+ trocando junto com o tema.
 
 ### Cursos gratuitos
 
@@ -114,6 +116,19 @@ Feed rolável no estilo da tela inicial do Chrome no celular: a pessoa vai desce
 
 **Direitos e créditos:** o NEXT+ mostra apenas título, miniatura e fonte, e leva a pessoa ao site original para ler a matéria. O conteúdo pertence aos veículos, e o NEXT+ não o produz nem o edita.
 
+### Currículo
+
+Guia para quem nunca fez um currículo. Ele ensina a usar uma **IA com versão gratuita** (Gemini, ChatGPT ou Claude) como ajudante de escrita e o **Google Docs** para montar e exportar o documento em PDF.
+
+1. Reunir as informações (contato, formação, cursos, projetos, atividades e habilidades).
+2. Pedir para a IA organizar o texto, com um modelo de pedido pronto.
+3. Transformar projetos e atividades em tópicos fortes, com outro modelo.
+4. Montar o documento no Google Docs (fonte, tamanho, uma página).
+5. Revisar com o corretor do Docs, com a IA e com uma pessoa de confiança.
+6. Salvar em PDF e guardar o original no Google Drive.
+
+Os três modelos de pedido têm um botão **Copiar**. A seção avisa que as informações precisam ser verdadeiras e que não se deve enviar CPF, RG, endereço completo ou senhas para a IA.
+
 ### Vagas
 
 - [LinkedIn](https://br.linkedin.com/): perfil profissional e contato com recrutadores.
@@ -156,9 +171,10 @@ Ao final, o site sugere próximos passos de pesquisa (ler grades curriculares, c
 
 - **HTML5**: estrutura semântica.
 - **CSS3**: variáveis CSS, Grid, Flexbox, tema claro/escuro e layout responsivo.
-- **JavaScript (puro, sem frameworks)**: navegação por hash, modais, teste vocacional, checklist, tema e feed de notícias (`fetch`, `Promise.allSettled` e `IntersectionObserver`).
+- **JavaScript (puro, sem frameworks)**: navegação por hash, modais, teste vocacional, checklist, tema, botões de copiar e feed de notícias (`fetch`, `Promise.allSettled` e `IntersectionObserver`).
 - **Feeds RSS + [rss2json](https://rss2json.com/)**: fonte das notícias.
 - **Google Fonts**: Sora (títulos) e Source Sans 3 (texto).
+- **Imagens PNG** na pasta do projeto: logo clara, logo escura e favicon.
 - **`localStorage`**: guarda o plano, o resultado do teste, o tema escolhido e as últimas notícias carregadas.
 
 **Previstas para o back-end:**
@@ -174,6 +190,9 @@ Ao final, o site sugere próximos passos de pesquisa (ler grades curriculares, c
 ├── style.css    # estilos, tema claro/escuro e responsividade
 ├── script.js    # dados do site, navegação, modal, teste, plano, tema e notícias
 ├── flowgames.png # imagem padrão das notícias do Flow Games (logo)
+├── logo-light.png # logo para o tema claro
+├── logo-dark.png  # logo para o tema escuro
+├── favicon.png    # ícone da aba do navegador
 └── README.md
 ```
 
@@ -209,7 +228,7 @@ Quase tudo se altera no topo do `script.js`:
 | Áreas do teste | `AREAS` |
 | Perguntas do teste | `LIKERT` e `PERGUNTAS` |
 
-As plataformas de cursos e vagas exibidas como cards fixos ficam no `index.html`, nas seções `#cursos` e `#vagas`.
+As plataformas de cursos e vagas exibidas como cards fixos ficam no `index.html`, nas seções `#cursos` e `#vagas`. O texto do guia de currículo e os modelos de pedido para a IA ficam na seção `#curriculo`, e as cores do site (claro e escuro) ficam no topo do `style.css`.
 
 **Pegando o ID de um vídeo do YouTube:** em `youtube.com/watch?v=dQw4w9WgXcQ`, o ID é `dQw4w9WgXcQ`.
 
@@ -221,7 +240,7 @@ As plataformas de cursos e vagas exibidas como cards fixos ficam no `index.html`
 - Respeito à preferência `prefers-reduced-motion` (sem animações).
 - No feed de notícias, o status da atualização é anunciado a leitores de tela e cada cartão avisa que abre o site original em nova aba.
 - Tema claro/escuro, que usa a preferência do sistema na primeira visita.
-- Layout responsivo, com menu em formato de botão em telas de até 1100 px.
+- Layout responsivo, com menu em formato de botão em telas de até 1200 px.
 - Links externos abrem em nova aba com `rel="noopener noreferrer"`.
 
 ## Status e próximos passos
@@ -233,10 +252,11 @@ As plataformas de cursos e vagas exibidas como cards fixos ficam no `index.html`
 - Cursos, canais e vagas, com trailers de vídeo nos canais
 - Aba de notícias com feed rolável, filtros por assunto e links para os sites originais
 - Seção "Sobre nós", com equipe e história do projeto
+- Aba de currículo, com guia de IA e Google Docs e modelos de pedido para copiar
+- Nova identidade visual: logos clara e escura, paleta roxa e favicon
 
 **Em desenvolvimento**
 
-- **Área do Aluno** (login) com PHP e MySQL
 - Links de GitHub, LinkedIn, portfólio e redes de todos os integrantes (hoje só um perfil está completo)
 
 ## Equipe
